@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "project": "Smart Farm CLI Bot - Ayam Joper",
+    "version": "1.0.0",
+    "updated": "2026-04-05"
+  },
+  "standar": {
+    "bobot_ideal_umur_60_hari_gram": 1000,
+    "fcr": {
+      "min": 1.8,
+      "max": 3.7
+    },
+    "mortalitas_persen_max": 5.0,
+    "kepadatan_ekor_per_m2": {
+      "min": 8,
+      "max": 12
+    }
+  },
+  "pedoman": {
+    "litter": "Disarankan menggunakan litter (sekam padi) untuk menjaga kelembapan dan mengurangi amonia.",
+    "vaksin": {
+      "hari_4": "Vaksinasi hari ke-4 (sesuaikan program vaksin daerah & saran dokter hewan).",
+      "hari_7": "Vaksinasi hari ke-7 (sesuaikan program vaksin daerah & saran dokter hewan)."
+    },
+    "suhu": {
+      "starter_0_7": "0-7 hari: 32-35°C (hangat stabil, hindari angin langsung).",
+      "grower_8_21": "8-21 hari: 29-32°C (turunkan bertahap).",
+      "finisher_22_60": "22-60 hari: 26-29°C (ventilasi baik, amonia rendah)."
+    },
+    "pakan": {
+      "umum": "Pastikan pakan berkualitas, tersedia ad libitum (tidak putus), air bersih selalu ada. Cek konsistensi pakan dan kebersihan tempat pakan/minum.",
+      "catatan_fcr": "FCR adalah rasio pakan total terhadap bobot badan. Nilai lebih kecil umumnya lebih baik (lebih efisien)."
+    }
+  }
+}
