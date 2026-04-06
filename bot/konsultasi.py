@@ -42,12 +42,17 @@ def _jawab_umur(text: str, standar: Standar) -> str:
 def konsultasi(standar: Standar) -> None:
     """Mode konsultasi: user mengetik pertanyaan sederhana berbasis keyword."""
     info(
-        "Mode konsultasi. Contoh input: 'umur 10', 'pakan', 'suhu', 'vaksin'.\n"
+        "Mode konsultasi (tanya cepat).\n\n"
+        "Contoh input yang bisa Anda ketik:\n"
+        "- umur 10\n"
+        "- pakan\n"
+        "- suhu\n"
+        "- vaksin\n\n"
         "Ketik 'kembali' untuk kembali ke menu utama."
     )
 
     while True:
-        q = console.input("\n[bold]Anda>[/bold] ").strip()
+        q = console.input("\n[bold]Anda[/bold] (ketik pertanyaan/keyword)> ").strip()
         if not q:
             warning("Masukkan pertanyaan/keyword.")
             continue

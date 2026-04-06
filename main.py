@@ -32,13 +32,13 @@ def main() -> None:
     while True:
         # Menu utama sesuai spesifikasi
         console.print("\n[bold]Menu Utama[/bold]")
-        console.print("1) konsultasi")
-        console.print("2) evaluasi")
-        console.print("3) diagnosa")
-        console.print("4) bantuan")
-        console.print("5) exit")
+        console.print("1) konsultasi  - tanya cepat (umur/pakan/suhu/vaksin)")
+        console.print("2) evaluasi    - hitung FCR & mortalitas (banding standar)")
+        console.print("3) diagnosa    - cek manajemen (litter, vaksin, kepadatan)")
+        console.print("4) bantuan     - cara pakai & contoh input")
+        console.print("5) exit        - keluar")
 
-        choice = Prompt.ask("Pilih menu", default="1").strip().lower()
+        choice = Prompt.ask("Pilih menu (1-5 atau ketik nama menu)", default="1").strip().lower()
         log_event(f"menu: {choice}")
 
         if choice in {"1", "konsultasi"}:

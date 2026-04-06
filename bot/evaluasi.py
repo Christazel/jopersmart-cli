@@ -32,11 +32,14 @@ def evaluasi(standar: Standar) -> None:
     log_event("evaluasi: mulai")
 
     # Ambil input lapangan (ditangani dengan validasi dasar)
-    umur = ask_int("Umur ayam (hari):", min_value=1, max_value=200)
-    bobot = ask_float("Bobot rata-rata ayam (gram):", min_value=1)
-    pakan = ask_float("Jumlah pakan rata-rata per ekor (gram):", min_value=1)
-    hidup = ask_int("Jumlah ayam hidup:", min_value=0)
-    mati = ask_int("Jumlah ayam mati:", min_value=0)
+    umur = ask_int("Umur ayam (hari) [contoh: 60] :", min_value=1, max_value=200)
+    bobot = ask_float("Bobot rata-rata per ekor (gram) [contoh: 1000] :", min_value=1)
+    pakan = ask_float(
+        "Pakan rata-rata per ekor (gram) [contoh: 4500] :",
+        min_value=1,
+    )
+    hidup = ask_int("Jumlah ayam hidup (ekor) :", min_value=0)
+    mati = ask_int("Jumlah ayam mati (ekor) :", min_value=0)
 
     # Hitung metrik performa
     fcr = _estimasi_fcr(pakan, bobot)

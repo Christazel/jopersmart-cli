@@ -10,9 +10,9 @@ def diagnosa(standar: Standar) -> None:
     log_event("diagnosa: mulai")
 
     # Pertanyaan inti sesuai spesifikasi
-    pakai_litter = ask_yes_no("Apakah menggunakan litter")
+    pakai_litter = ask_yes_no("Apakah menggunakan litter (sekam padi)")
     vaksinasi = ask_yes_no("Apakah melakukan vaksinasi")
-    kepadatan = ask_float("Berapa kepadatan kandang (ekor/m²):", min_value=0.1)
+    kepadatan = ask_float("Kepadatan kandang (ekor per m²) [contoh: 10] :", min_value=0.1)
 
     warnings: list[str] = []
     analisis: list[str] = []
