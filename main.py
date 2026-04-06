@@ -5,19 +5,24 @@ from rich.prompt import Prompt
 from bot.diagnosa import diagnosa
 from bot.evaluasi import evaluasi
 from bot.konsultasi import konsultasi
-from utils.helper import console, header_panel, info, load_standar, log_event, setup_logging, warning
+from utils.helper import Standar, console, header_panel, info, load_standar, log_event, setup_logging, warning
 
 
-def bantuan() -> None:
-    # Ringkasan fungsi menu untuk pengguna
+def bantuan(standar: Standar) -> None:
+    # Ringkasan fungsi menu untuk pengguna + ringkasan standar
     info(
         "Menu bantuan:\n\n"
         "- konsultasi: tanya info pemeliharaan (umur/pakan/suhu/vaksin)\n"
         "- evaluasi: hitung FCR (estimasi) dan mortalitas, bandingkan standar\n"
         "- diagnosa: deteksi kesalahan manajemen (litter, vaksin, kepadatan)\n\n"
-        "Tips:\n"
-        "- Di konsultasi, ketik: 'umur 10' atau 'pakan'\n"
-        "- Gunakan angka yang wajar agar hasil lebih akurat."
+        "Contoh cepat:\n"
+        "- konsultasi: ketik 'umur 10' atau 'pakan'\n"
+        "- evaluasi: isi umur, bobot, pakan, hidup, mati\n\n"
+        "Standar yang digunakan:\n"
+        f"- Bobot ideal umur 60 hari: ±{standar.bobot_ideal_umur_60_hari_gram:.0f} gram\n"
+        f"- FCR normal: {standar.fcr_min} – {standar.fcr_max}\n"
+        f"- Mortalitas normal: < {standar.mortalitas_persen_max}%\n"
+        f"- Kepadatan ideal: {standar.kepadatan_min:.0f}–{standar.kepadatan_max:.0f} ekor/m²"
     )
 
 
@@ -54,7 +59,7 @@ def main() -> None:
             continue
 
         if choice in {"4", "bantuan", "help"}:
-            bantuan()
+            bantuan(standar)
             continue
 
         if choice in {"5", "exit", "keluar", "q", "quit"}:
